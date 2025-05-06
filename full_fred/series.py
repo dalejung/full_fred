@@ -1,3 +1,4 @@
+from .util import FredBadRequest
 from .releases import Releases
 import pandas as pd
 from datetime import datetime
@@ -338,9 +339,9 @@ class Series(Releases):
         except KeyError as e:
             if "error_code" in self.series_stack["get_series_df"].keys():
                 error_message = self.series_stack["get_series_df"]["error_message"]
-                print(f"Error Message: {error_message}")
+                raise FredBadRequest(error_message)
             else:
-                print(e)
+                raise FredBadRequest(str(e))
         self.series_stack["get_series_df"].pop("observations")
         self.series_stack["get_series_df"]["df"] = df
         return self.series_stack["get_series_df"]["df"]

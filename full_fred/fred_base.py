@@ -1,6 +1,7 @@
 from requests.exceptions import RequestException
 import requests
 import os
+from .util import FredBadRequest
 
 
 class FredBase:
@@ -211,6 +212,10 @@ class FredBase:
             response = requests.get(a_url)
         except RequestException:
             return
+
+        if response.status_code != 200:
+            raise FredBadRequest(f"HTTP_ERROR: {response.status_code} {response.text}")
+
         return response.json()
 
     def _append_id_to_url(
